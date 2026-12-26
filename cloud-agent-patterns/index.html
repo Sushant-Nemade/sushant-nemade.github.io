@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive case study showing three Gemini and Google Cloud agent patterns.">
+<title>Cloud Agent Patterns | Sushant Nemade</title>
+<style>
+  :root { color-scheme: light; --paper:#f4efe5; --ink:#242d2a; --muted:#555c56; --line:#b6b8a9; --green:#245344; --panel:#fbf8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+  main { max-width:1080px; margin:auto; padding:2rem clamp(1.1rem,5vw,4rem) 4rem; }
+  a { color:var(--green); text-underline-offset:.2em; }
+  nav { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; border-bottom:1px solid var(--line); padding-bottom:1rem; }
+  h1 { font:600 clamp(2.6rem,8vw,5.4rem)/1 Georgia,serif; letter-spacing:-.055em; margin:2rem 0 .7rem; }
+  .lead { max-width:43rem; color:var(--muted); margin:0 0 2rem; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; align-items:start; }
+  details { background:var(--panel); border:1px solid var(--line); border-top:4px solid var(--green); }
+  summary { cursor:pointer; padding:1rem; font-weight:700; }
+  summary span { display:block; font-size:.86rem; color:var(--muted); font-weight:500; margin:0 0 .3rem 1.1rem; }
+  .content { border-top:1px solid var(--line); padding:0 1rem 1rem; }
+  h2 { font-size:1rem; margin:.9rem 0 .4rem; }
+  p,ul { margin:.4rem 0 .9rem; }
+  ul { padding-left:1.2rem; }
+  blockquote { margin:.4rem 0; border-left:2px solid var(--line); padding-left:.7rem; }
+  .note { color:var(--muted); font-size:.875rem; border-top:1px solid var(--line); margin-top:2rem; padding-top:.9rem; }
+  :focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+  @media(max-width:750px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Project links">
+    <a href="https://sushant-nemade.github.io/">Portfolio</a>
+    <a href="https://github.com/Sushant-Nemade/sushant-nemade.github.io/blob/main/cloud-agent-patterns/IMPLEMENTATION.md">Implementation guide</a>
+  </nav>
+  <h1>Cloud Agent Patterns</h1>
+  <p class="lead">Three ways to supply context to Gemini. Open an example to compare the input, the result, and what the deployed service does between them.</p>
+  <div class="grid">
+    <details open>
+      <summary>BriefBench <span>Structured evaluation</span></summary>
+      <div class="content">
+        <h2>Input</h2>
+        <blockquote>Ship the inventory view Friday. Check it after launch. No rollback owner listed.</blockquote>
+        <h2>Example result</h2>
+        <p><strong>25/100</strong> for an incomplete release handoff.</p>
+        <ul><li>Assign an accountable release owner.</li><li>Add a measurable acceptance check.</li><li>Specify how to roll back and notify the team.</li></ul>
+        <p>The rewrite marks missing commitments as TBD.</p>
+        <h2>What happens in Cloud Run</h2>
+        <p>Flask sends the draft and rubric to Gemini. Pydantic validates the structured verdict before it renders.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Lantern Desk <span>Document-grounded chat</span></summary>
+      <div class="content">
+        <h2>Input</h2>
+        <blockquote>When do welcome desk volunteers arrive?</blockquote>
+        <blockquote>Where should they check in?</blockquote>
+        <h2>Example result</h2>
+        <p>Welcome desk volunteers arrive at <strong>8:30 a.m.</strong> and check in at the <strong>east entrance</strong> with the shift lead.</p>
+        <h2>What happens in Cloud Run</h2>
+        <p>The service loads the fictional handbook at startup. Both questions use the same in-memory chat session.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Learning Atlas <span>BigQuery vector retrieval</span></summary>
+      <div class="content">
+        <h2>Input</h2>
+        <blockquote>What should I check first when a Cloud Run deployment fails?</blockquote>
+        <h2>Example result</h2>
+        <p>First identify whether the failure happened in Cloud Build or during container startup. Then inspect the logs for that stage.</p>
+        <ul><li><a href="https://docs.cloud.google.com/build/docs/view-build-results">Cloud Build build results</a></li><li><a href="https://docs.cloud.google.com/run/docs/troubleshooting">Cloud Run troubleshooting</a></li></ul>
+        <h2>What happens in Cloud Run</h2>
+        <p>BigQuery embeds the question and searches 28 catalog entries. Gemini receives the best matches and the interface links to retrieved sources.</p>
+      </div>
+    </details>
+  </div>
+  <p class="note">This portfolio walkthrough uses fixed example responses and makes no cloud API calls. The original agents ran on Cloud Run during the temporary Arcade project.</p>
+</main>
+</body>
+</html>
